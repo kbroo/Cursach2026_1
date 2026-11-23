@@ -18,7 +18,9 @@
                 <div class="empty-cart">
                     Корзина пуста<br>
                     <span>
-                        <a href="${pageContext.request.contextPath}">За покупками</a>
+                        <a href="${pageContext.request.contextPath}"
+                        class="button"
+                        style="text-decoration: none; opacity: 1">За покупками</a>
                     </span>
                 </div>
             </c:if>

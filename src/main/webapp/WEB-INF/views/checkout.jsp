@@ -13,12 +13,23 @@
             <c:if test="${not empty cart}">
                 <div>
                     <b>Ваш заказ состоит из:</b><br><br>
-                    <c:forEach var="item" items="${cart.items}">
-                        – <c:out value="${item.productName}" />
-                        <c:out value="${item.quantity}" /> Шт<br>
-                        <c:out value="${item.productPrice}" /> BYN<br><br>
-                    </c:forEach>
-                    <span>Итоговая цена: <c:out value="${cart.totalPrice}" /> BYN</span><br><br>
+                    <div class="checkout-item">
+                        <c:forEach var="item" items="${cart.items}">
+                            <div>
+                            – <b><c:out value="${item.productName}" /></b> |
+                            <c:out value="${item.quantity}" /> Шт<br>
+                            <b
+                                style="color: darkgreen">
+                                <c:out value="${item.productPrice}" />
+                            </b> BYN
+                            </div>
+                        </c:forEach>
+                    </div><br>
+                        <span>Итоговая цена:
+                            <b style="color: darkgreen">
+                                <c:out value="${cart.totalPrice}" />
+                            </b> BYN
+                        </span><br><br>
                 </div>
                 <form method="post" action="${pageContext.request.contextPath}/cart/checkout-check">
                     <legend>Адрес доставки:</legend>
@@ -28,13 +39,17 @@
                         max=255
                         placeholder="Обл. г. ул. дом/корпус"
                         required>
-                    <br><br>
                     <c:if test="${not empty checkoutError}">
                         <span class="red-notification">
                             <c:out value="${checkoutError}" />
                         </span>
                     </c:if>
-                    <button type="submit">Оформить</button>
+                    <select name="paymentType" disabled>
+                        <option>
+                            Оплата при получении
+                        </option>
+                    </select>
+                    <button type="submit" class="button">Оформить</button>
                 </form>
             </c:if>
         </div>

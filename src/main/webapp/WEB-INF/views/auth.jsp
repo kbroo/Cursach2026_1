@@ -40,7 +40,7 @@
                 <span class="red-notification" style="font-size: 12px">${error}</span><br><br>
             </c:if>
 
-            <button type="submit">Войти</button><br><br>
+            <button type="submit" class="button">Войти</button><br><br>
             <span>Еще нет аккаунта?</span><br>
             <a href="${pageContext.request.contextPath}/auth/registration">Зарегистрироваться</a>
 

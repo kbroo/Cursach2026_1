@@ -117,7 +117,7 @@ body {
     font-weight: 500;
 }
 
-.auth-form button {
+.button {
     padding: 5px 10px 5px 10px;
     font-weight: 700;
     color: inherit;
@@ -127,7 +127,7 @@ body {
     border-radius: 10px;
 }
 
-.auth-form button:hover {
+.button:hover {
     transform: scale(1.05);
 }
 
@@ -223,13 +223,15 @@ body {
 
 .product-card {
     display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
     margin-top: 30px;
 }
 
 .product-card-image-section {
     display: flex;
     flex-direction: column;
-    margin: 0 auto;
+    justify-content: center;
 }
 
 .product-card-image-section div {
@@ -513,10 +515,27 @@ body {
 .checkout-container {
     display: flex;
     flex-direction: column;
-    width: 50%;
+    justify-content: center;
+    min-width: 35%;
     min-height: 35vh;
-    border: 1px solid black;
+    border: 1px solid #720fcb;
+    border-radius: 10px;
+    box-shadow: 0 2px 7px #720fcb;
     padding: 10px;
+}
+
+.checkout-container form {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.checkout-item {
+    padding: 5px 8px 5px 8px;
+    border: 1px solid #720fcb;
+    border-radius: 10px;
 }
 
 .page-not-found {
