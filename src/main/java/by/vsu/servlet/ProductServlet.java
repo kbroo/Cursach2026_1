@@ -52,7 +52,9 @@ public class ProductServlet extends HttpServlet {
                 request.setAttribute("error", "Ошибка получения товара");
                 request.getRequestDispatcher("/WEB-INF/views/product.jsp").forward(request, response);
             }
+            return;
         }
+        request.getRequestDispatcher("/WEB-INF/views/error/notFound.jsp").forward(request, response);
     }
 
     @Override
@@ -86,7 +88,8 @@ public class ProductServlet extends HttpServlet {
             }
 
             response.sendRedirect(request.getContextPath() + "/product?id=" + strProductId);
+            return;
         }
-
+        response.sendRedirect(request.getContextPath() + "/");
     }
 }

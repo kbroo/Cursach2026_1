@@ -58,7 +58,9 @@ public class CartServlet extends HttpServlet {
             }
             request.setAttribute("cart", cart);
             request.getRequestDispatcher("/WEB-INF/views/checkout.jsp").forward(request, response);
+            return;
         }
+        request.getRequestDispatcher("/WEB-INF/views/error/notFound.jsp").forward(request, response);
     }
 
     @Override
@@ -108,10 +110,10 @@ public class CartServlet extends HttpServlet {
                 return;
             } catch (ServiceException e) {
                 session.setAttribute("checkoutError", e.getMessage());
-
                 response.sendRedirect(request.getContextPath() + "/cart/checkout");
                 return;
             }
         }
+        response.sendRedirect(request.getContextPath() + "/");
     }
 }

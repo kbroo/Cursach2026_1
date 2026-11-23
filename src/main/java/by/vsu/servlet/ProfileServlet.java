@@ -31,7 +31,7 @@ public class ProfileServlet extends HttpServlet {
             request.getRequestDispatcher("/WEB-INF/views/profile.jsp").forward(request, response);
             return;
         }
-        response.sendRedirect(request.getContextPath() + "/");
+        request.getRequestDispatcher("/WEB-INF/views/error/notFound.jsp").forward(request, response);
     }
 
     @Override

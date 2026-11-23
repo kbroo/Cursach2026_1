@@ -19,44 +19,43 @@ public class AuthServlet extends HttpServlet {
     @Override
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String path = request.getPathInfo();
-        HttpSession session = request.getSession(false);
-        User user = (session != null) ? (User) session.getAttribute("user") : null;
+        HttpSession session = request.getSession();
+        User user = (User) session.getAttribute("user");
+
         if (user != null) {
             response.sendRedirect(request.getContextPath() + "/profile");
             return;
         }
 
-        if (path == null || path.equals("/")) {
-            HttpSession sessionAuth = request.getSession();
-            String error = (String) sessionAuth.getAttribute("error");
-            String usernameOrEmail = (String) sessionAuth.getAttribute("usernameOrEmail");
+        if (path == null || path.isEmpty() || "/".equals(path)) {
+            String error = (String) session.getAttribute("error");
+            String usernameOrEmail = (String) session.getAttribute("usernameOrEmail");
             if (error != null) {
                 request.setAttribute("error", error);
-                sessionAuth.removeAttribute("error");
+                session.removeAttribute("error");
             }
             if (usernameOrEmail != null) {
                 request.setAttribute("usernameOrEmail", usernameOrEmail);
-                sessionAuth.removeAttribute("usernameOrEmail");
+                session.removeAttribute("usernameOrEmail");
             }
             request.getRequestDispatcher("/WEB-INF/views/auth.jsp").forward(request, response);
             return;
         }
-        if (path.equals("/registration")) {
-            HttpSession sessionAuth = request.getSession();
-            String error = (String) sessionAuth.getAttribute("error");
-            String username = (String) sessionAuth.getAttribute("username");
-            String email = (String) sessionAuth.getAttribute("email");
+        if ("/registration".equals(path)) {
+            String error = (String) session.getAttribute("error");
+            String username = (String) session.getAttribute("username");
+            String email = (String) session.getAttribute("email");
             if (error != null) {
                 request.setAttribute("error", error);
-                sessionAuth.removeAttribute("error");
+                session.removeAttribute("error");
             }
             if (username != null) {
                 request.setAttribute("username", username);
-                sessionAuth.removeAttribute("username");
+                session.removeAttribute("username");
             }
             if (email != null) {
                 request.setAttribute("email", email);
-                sessionAuth.removeAttribute("email");
+                session.removeAttribute("email");
             }
             request.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(request, response);
             return;
@@ -81,7 +80,7 @@ public class AuthServlet extends HttpServlet {
                 response.sendRedirect(request.getContextPath() + "/auth/registration");
                 return;
             }
-            HttpSession session = request.getSession(true);
+            HttpSession session = request.getSession();
             session.setAttribute("user", newUser);
             session.setMaxInactiveInterval(10 * 60);
             response.sendRedirect(request.getContextPath() + "/profile");
@@ -101,12 +100,12 @@ public class AuthServlet extends HttpServlet {
                 response.sendRedirect(request.getContextPath() + "/auth");
                 return;
             }
-            HttpSession session = request.getSession(true);
+            HttpSession session = request.getSession();
             session.setAttribute("user", user);
             session.setMaxInactiveInterval(10 * 60);
             response.sendRedirect(request.getContextPath() + "/profile");
             return;
         }
-        request.getRequestDispatcher("/WEB-INF/views/error/notFound.jsp").forward(request, response);
+        response.sendRedirect(request.getContextPath() + "/");
     }
 }
