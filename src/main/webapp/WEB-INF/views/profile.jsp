@@ -28,9 +28,9 @@
         </div><br>
         <c:if test="${not empty info}" >
             <div class="profile-info">
-                <span>
+                <span class="green-notification">
                     <c:out value="${info}" />
-                </span><br>
+                </span><br><br>
             </div>
         </c:if>
         <div>

@@ -30,7 +30,7 @@
                         required>
                     <br><br>
                     <c:if test="${not empty checkoutError}">
-                        <span>
+                        <span class="red-notification">
                             <c:out value="${checkoutError}" />
                         </span>
                     </c:if>

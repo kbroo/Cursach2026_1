@@ -1,3 +1,8 @@
+@font-face {
+    font-family: RobotoSerif;
+    src: url("../fonts/RobotoSerif.ttf");
+}
+
 :root {
     color-scheme: light;
 }
@@ -491,4 +496,32 @@ body {
     min-height: 35vh;
     border: 1px solid black;
     padding: 10px;
+}
+
+.page-not-found {
+    display: flex;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.page-not-found span {
+    font-size: 25px;
+}
+
+.red-notification {
+    border: 1px solid darkred;
+    border-radius: 10px;
+    padding: 5px 10px 5px 10px;
+    background-color: rgba(139, 0, 0, 0.55);
+    color: #301212;
+    font-family: RobotoSerif, serif;
+}
+
+.green-notification {
+    border: 1px solid darkgreen;
+    border-radius: 10px;
+    padding: 5px 10px 5px 10px;
+    background-color: rgba(0, 100, 0, 0.55);
+    color: #112b11;
+    font-family: RobotoSerif, serif;
 }

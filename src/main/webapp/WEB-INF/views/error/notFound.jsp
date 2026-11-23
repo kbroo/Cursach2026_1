@@ -8,8 +8,11 @@
     <title>FABORIS</title>
 </head>
 <body>
+    <%@ include file="../header.jsp" %>
     <main>
-        <span style="reg-error">PAGE NOT FOUND</span>
+        <div class="page-not-found">
+            <span class="red-notification">PAGE NOT FOUND</span>
+        </div>
     </main>
 </body>
 </html>
