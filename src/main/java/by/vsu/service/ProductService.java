@@ -44,6 +44,17 @@ public class ProductService {
         return products;
     }
 
+    public List<Product> getAvailableProducts() {
+        List<Product> products = List.of();
+        try {
+            products = productDAO.getAvailableProducts();
+            if (products.isEmpty()) throw new ServiceException("Товаров нет");
+        } catch (DAOException e) {
+            throw new ServiceException("Ошибка получения товаров");
+        }
+        return products;
+    }
+
     public List<Product> getProducts(int value) {
         List<Product> products = List.of();
         try {

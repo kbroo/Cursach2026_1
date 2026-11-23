@@ -6,6 +6,7 @@ import by.vsu.model.Product;
 import by.vsu.model.enums.Category;
 import by.vsu.util.DBUtil;
 
+import javax.swing.plaf.nimbus.State;
 import java.math.BigDecimal;
 import java.sql.*;
 import java.util.ArrayList;
@@ -38,7 +39,7 @@ public class ProductDAOImpl implements ProductDAO {
     @Override
     public List<Product> getProducts() {
         List<Product> products = new ArrayList<>();
-        String sql = "SELECT id, name, description, category, imageUrl, price, stock FROM products";
+        String sql = "SELECT id, name, description, category, imageUrl, price, stock FROM products ORDER BY id DESC";
         try (Connection conn = DBUtil.getConnection();
              Statement st = conn.createStatement();
              ResultSet rs = st.executeQuery(sql)) {
@@ -52,9 +53,26 @@ public class ProductDAOImpl implements ProductDAO {
     }
 
     @Override
+    public List<Product> getAvailableProducts() {
+        List<Product> products = new ArrayList<>();
+        String sql = "SELECT id, name, description, category, imageUrl, price, stock FROM products WHERE stock > 0 ORDER BY id DESC";
+        try (Connection conn = DBUtil.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    products.add(mapRow(rs));
+                }
+            }
+        } catch (SQLException e) {
+            throw new DAOException("Ошибка получения доступных товаров из бд", e);
+        }
+        return products;
+    }
+
+    @Override
     public List<Product> getProducts(int value) {
         List<Product> products = new ArrayList<>();
-        String sql = "SELECT id, name, description, category, imageUrl, price, stock FROM products LIMIT ?";
+        String sql = "SELECT id, name, description, category, imageUrl, price, stock FROM products LIMIT ? ORDER BY id DESC";
         int curr = 0;
         try (Connection conn = DBUtil.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
@@ -72,7 +90,7 @@ public class ProductDAOImpl implements ProductDAO {
 
     @Override
     public List<Product> getLikeName(String name) {
-        String sql = "SELECT id, name, description, category, imageUrl, price, stock FROM products WHERE name LIKE ?";
+        String sql = "SELECT id, name, description, category, imageUrl, price, stock FROM products WHERE name LIKE ? AND stock > 0 ORDER BY id DESC";
         List<Product> products = new ArrayList<>();
         try (Connection conn = DBUtil.getConnection();
             PreparedStatement ps = conn.prepareStatement(sql)) {

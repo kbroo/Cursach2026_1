@@ -25,7 +25,8 @@ public class MainServlet extends HttpServlet {
 
         List<Product> products;
         try {
-            products = productService.getLikeName(search);
+            if (search == null || search.isEmpty()) products = productService.getAvailableProducts();
+            else products = productService.getLikeName(search);
         } catch (ServiceException e) {
             request.setAttribute("isCatalogPage", true);
             request.setAttribute("searchValue", search);
