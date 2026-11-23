@@ -37,7 +37,7 @@
             </div><br>
 
             <c:if test="${not empty error}">
-                <span class="reg-error">${error}</span><br><br>
+                <span class="red-notification" style="font-size: 12px">${error}</span><br><br>
             </c:if>
 
             <button type="submit">Войти</button><br><br>
