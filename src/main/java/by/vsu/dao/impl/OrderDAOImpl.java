@@ -8,6 +8,8 @@ import by.vsu.model.OrderItem;
 import by.vsu.model.enums.OrderStatus;
 import by.vsu.util.DBUtil;
 
+import javax.management.relation.RelationSupport;
+import javax.xml.transform.Result;
 import java.math.BigDecimal;
 import java.sql.*;
 import java.time.LocalDateTime;
@@ -112,6 +114,43 @@ public class OrderDAOImpl implements OrderDAO {
             throw new DAOException("Ошибка получения списка товаров заказа с id " + id, e);
         }
         return items;
+    }
+
+    @Override
+    public Order getLastUserOrder(int userId) {
+        String sql = "SELECT id, userId, totalPrice, address, status, createdAt FROM orders WHERE userId = ? ORDER BY id DESC LIMIT 1";
+        try (Connection conn = DBUtil.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, userId);
+            try(ResultSet rs = ps.executeQuery()) {
+                if(rs.next()) {
+                    return orderMapRow(rs);
+                }
+            }
+        } catch (SQLException e) {
+            throw new DAOException("Ошибка получения последнего заказа пользователя", e);
+        }
+        return null;
+    }
+
+    @Override
+    public List<Order> getActualUserOrders(int userId) {
+        List<Order> orders = new ArrayList<>();
+        String sql = "SELECT id, userid, totalPrice, address, status, createdAt FROM orders WHERE userId = ? AND (status = ? OR status = ?) ORDER BY id DESC";
+        try (Connection conn = DBUtil.getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, userId);
+            ps.setString(2, OrderStatus.NEW.name());
+            ps.setString(3, OrderStatus.PROCESS.name());
+            try (ResultSet rs = ps.executeQuery()) {
+                while(rs.next()) {
+                    orders.add(orderMapRow(rs));
+                }
+            }
+        } catch (SQLException e) {
+            throw new DAOException("Ошибка получения актуальных заказов пользователя", e);
+        }
+        return orders;
     }
 
     private Order orderMapRow(ResultSet rs) throws SQLException {

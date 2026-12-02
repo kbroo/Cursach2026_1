@@ -51,4 +51,20 @@ public class OrderService {
             throw new ServiceException("Не удалось загрузить детали заказа", e);
         }
     }
+
+    public Order getLastUserOrder(int userId) {
+        try {
+            return orderDAO.getLastUserOrder(userId);
+        } catch (DAOException e) {
+            throw new ServiceException("Не удалось загрузить последний заказ.", e);
+        }
+    }
+
+    public List<Order> getActualUserOrders(int userId) {
+        try {
+            return orderDAO.getActualUserOrders(userId);
+        } catch (DAOException e) {
+            throw new ServiceException("Не удалось загрузить последний заказ.", e);
+        }
+    }
 }
