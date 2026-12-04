@@ -27,6 +27,7 @@ public class ProductServlet extends HttpServlet {
 
         String search = request.getParameter("search");
         String category = request.getParameter("category");
+
         if (search != null || category != null) {
             response.sendRedirect(request.getContextPath() + "/?search=" + (search != null ? search : "")
                     + "&category=" + (category != null ? category : ""));
