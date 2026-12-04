@@ -90,4 +90,34 @@ public class ProductService {
             throw new ServiceException("Ошибка получения товаров по имени", e);
         }
     }
+
+    public List<Product> getByCategory(String category) {
+        if (category == null || category.trim().isEmpty()) {
+            return getAvailableProducts();
+        }
+        try {
+            List<Product> products = productDAO.getByCategory(category);
+            if (products.isEmpty()) {
+                throw new ServiceException("Ничего не найдено");
+            }
+            return products;
+        } catch (DAOException e) {
+            throw new ServiceException("Ошибка получения товаров по категории", e);
+        }
+    }
+
+    public List<Product> getLikeNameAndCategory(String name, String category) {
+        if (category.isEmpty()) {
+            return getLikeName(name);
+        }
+        try {
+            List<Product> products = productDAO.getLikeNameAndCategory(name, category);
+            if (products.isEmpty()) {
+                throw new ServiceException("Ничего не найдено");
+            }
+            return products;
+        } catch (DAOException e) {
+            throw new ServiceException("Ошибка получения товаров по категории", e);
+        }
+    }
 }

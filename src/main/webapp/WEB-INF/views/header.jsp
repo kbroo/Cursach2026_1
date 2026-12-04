@@ -22,6 +22,16 @@
                         name="search"
                         placeholder="Поиск по названию"
                         max=50>
+                    <select name="category">
+                        <option value="">Все категории</option>
+                        <c:if test="${not empty categories}">
+                            <c:forEach var="category" items="${categories}">
+                                <option
+                                    ${param.category == category.name() ? 'selected' : ''}
+                                    value="${category.name()}"><c:out value="${category.displayName}"/></option>
+                            </c:forEach>
+                        </c:if>
+                    </select>
                     <button type="submit">Search</button>
                 </form>
             </span>

@@ -107,6 +107,43 @@ public class ProductDAOImpl implements ProductDAO {
     }
 
     @Override
+    public List<Product> getByCategory(String category) {
+        String sql = "SELECT id, name, description, category, imageUrl, price, stock FROM products WHERE category = ? AND stock > 0 ORDER BY id DESC";
+        List<Product> products = new ArrayList<>();
+        try (Connection conn = DBUtil.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, category);
+            try (ResultSet rs = ps.executeQuery()) {
+                while(rs.next()) {
+                    products.add(mapRow(rs));
+                }
+            }
+        } catch (SQLException e) {
+            throw new DAOException("Ошибка получения товаров.", e);
+        }
+        return products;
+    }
+
+    @Override
+    public List<Product> getLikeNameAndCategory(String name, String category) {
+        String sql = "SELECT id, name, description, category, imageUrl, price, stock FROM products WHERE category = ? AND name LIKE ? AND stock > 0 ORDER BY id DESC";
+        List<Product> products = new ArrayList<>();
+        try (Connection conn = DBUtil.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, category);
+            ps.setString(2, "%" + name + "%");
+            try (ResultSet rs = ps.executeQuery()) {
+                while(rs.next()) {
+                    products.add(mapRow(rs));
+                }
+            }
+        } catch (SQLException e) {
+            throw new DAOException("Ошибка получения товаров.", e);
+        }
+        return products;
+    }
+
+    @Override
     public Product getById(int id) {
         String sql = "SELECT id, name, description, category, imageUrl, price, stock FROM products WHERE id = ?";
         try (Connection conn = DBUtil.getConnection();

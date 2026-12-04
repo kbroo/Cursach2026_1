@@ -4,6 +4,7 @@ import by.vsu.exception.ServiceException;
 import by.vsu.model.CartItem;
 import by.vsu.model.Product;
 import by.vsu.model.User;
+import by.vsu.model.enums.Category;
 import by.vsu.service.CartService;
 import by.vsu.service.ProductService;
 import jakarta.servlet.ServletException;
@@ -23,6 +24,15 @@ public class ProductServlet extends HttpServlet {
     @Override
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String path = request.getPathInfo();
+
+        String search = request.getParameter("search");
+        String category = request.getParameter("category");
+        if (search != null || category != null) {
+            response.sendRedirect(request.getContextPath() + "/?search=" + (search != null ? search : "")
+                    + "&category=" + (category != null ? category : ""));
+            return;
+        }
+
         if (path == null || "/".equals(path) || path.isEmpty()) {
             HttpSession session = request.getSession(false);
             try {
@@ -39,6 +49,7 @@ public class ProductServlet extends HttpServlet {
                     }
                 }
 
+                request.setAttribute("categories", Category.values());
                 request.setAttribute("isCatalogPage", true);
                 request.setAttribute("quantityOfProductInCart", quantityOfProductInCart);
                 request.setAttribute("product", product);
@@ -48,6 +59,7 @@ public class ProductServlet extends HttpServlet {
                 }
 
             } catch (NumberFormatException e) {
+                request.setAttribute("categories", Category.values());
                 request.setAttribute("isCatalogPage", true);
                 request.setAttribute("error", "Ошибка получения товара");
                 request.getRequestDispatcher("/WEB-INF/views/product.jsp").forward(request, response);
