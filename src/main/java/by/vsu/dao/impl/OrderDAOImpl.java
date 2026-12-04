@@ -82,7 +82,7 @@ public class OrderDAOImpl implements OrderDAO {
 
     @Override
     public List<Order> getOrdersByUserId(int userId) {
-        String sql = "SELECT id, userId, totalPrice, address, status, createdAt FROM orders WHERE userId = ?";
+        String sql = "SELECT id, userId, totalPrice, address, status, createdAt FROM orders WHERE userId = ? ORDER BY id DESC";
         List<Order> orders = new ArrayList<>();
         try (Connection conn = DBUtil.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql)) {
